@@ -58,7 +58,7 @@ jobs:
           name: LeanKeyboard-Plus
           path: out/*.apk
 
-      - name: Publish (the keyboard's "Check for updates" reads this)
+      - name: Publish here too (old update channel, for installs from before the move)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: leankey-v${{ steps.ver.outputs.vc }}
@@ -66,3 +66,15 @@ jobs:
           body: Install LeanKeyboard-Plus-${{ steps.ver.outputs.vc }}.apk (or use Check for updates in the keyboard's settings).
           files: out/*.apk
           make_latest: false
+
+      - name: Publish in the app's own repository (RonEH148/Leankeyboard-Plus)
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: RonEH148/Leankeyboard-Plus
+          token: ${{ secrets.RELEASE_TOKEN }}
+          tag_name: leankey-v${{ steps.ver.outputs.vc }}
+          name: LeanKeyboard Plus build ${{ steps.ver.outputs.vc }}
+          body: Install LeanKeyboard-Plus-${{ steps.ver.outputs.vc }}.apk (or use Check for updates in the keyboard settings).
+          files: out/*.apk
+          make_latest: true
