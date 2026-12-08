@@ -42,16 +42,6 @@ jobs:
           mkdir -p ../../out
           cp app/build/outputs/apk/fossGeckoExcluded/release/*.apk "../../out/Lumen-$VC.apk"
           echo "vc=$VC" >> "$GITHUB_OUTPUT"
-      - name: Publish here too (old update channel, for installs from before the move)
-        uses: softprops/action-gh-release@v2
-        if: steps.check.outputs.ok == 'true'
-        with:
-          tag_name: lumen-v${{ steps.build.outputs.vc }}-b${{ github.run_number }}
-          name: Lumen build ${{ steps.build.outputs.vc }}
-          body: Install Lumen-${{ steps.build.outputs.vc }}.apk (Lumen can also install it itself from Settings → Version).
-          files: out/*.apk
-          make_latest: false
-
       - name: Publish in the app's own repository (RonEH148/Lumen-Browser)
         if: steps.check.outputs.ok == 'true'
         continue-on-error: true

@@ -48,16 +48,6 @@ jobs:
           VC=$(grep -oE 'val wispVersionCode = [0-9]+' app/build.gradle.kts | head -1 | grep -oE '[0-9]+$')
           cp app/build/outputs/apk/wispGeckoExcluded/release/*.apk "../../out-wisp/Wisp-$VC.apk"
           echo "vc=$VC" >> "$GITHUB_OUTPUT"
-      - name: Publish here too (old update channel, for installs from before the move)
-        uses: softprops/action-gh-release@v2
-        if: steps.check.outputs.ok == 'true'
-        with:
-          tag_name: wisp-v${{ steps.wisp.outputs.vc }}-b${{ github.run_number }}
-          name: Wisp build ${{ steps.wisp.outputs.vc }}
-          body: Install Wisp-${{ steps.wisp.outputs.vc }}.apk on your phone (Wisp can also install it itself from Settings → About → Check for updates).
-          files: out-wisp/*.apk
-          make_latest: false
-
       - name: Publish in the app's own repository (RonEH148/Wisp-Browser)
         if: steps.check.outputs.ok == 'true'
         continue-on-error: true
